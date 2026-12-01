@@ -80,9 +80,10 @@
 % Needed to deal a paragraphs
 \RequirePackage{parskip}
 % Needed to deal hyperlink
+% Links use the accent color (resolved at use time, so \colorlet{awesome} in the document applies)
 \RequirePackage[colorlinks = true,
-            linkcolor = awesome-concrete,
-            urlcolor  = awesome-concrete,
+            linkcolor = awesome,
+            urlcolor  = awesome,
             citecolor = awesome-concrete,
             anchorcolor = awesome-concrete,
             unicode]{hyperref}
@@ -691,14 +692,14 @@
 
 % Define a publication entry
 % Usage: \cvpublicationentry{<title>}{<authors>}{<venue>}{<date>}
+% Renders the title on the first line and "authors · venue" on the second
 \newcommand*{\cvpublicationentry}[4]{%
-  \vspace{-1.0mm}
+  \vspace{\dimexpr-1.0mm-5pt\relax}
   \setlength\tabcolsep{0pt}
   \setlength{\extrarowheight}{0pt}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth-1cm} R{1cm}}
     \publicationtitlestyle{#1} & \publicationdatestyle{#4} \\ [-0.3ex]
-    \publicationauthorstyle{#2} & \\ [-0.3ex]
-    \publicationvenuestyle{#3} &
+    \publicationauthorstyle{#2\enskip\textperiodcentered\enskip}\publicationvenuestyle{#3} &
   \end{tabular*}
 }
 
